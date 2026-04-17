@@ -26,18 +26,18 @@ contract DeployAndUpgradeTest is Test {
         BoxV1 proxy = BoxV1(proxyAddress);
         proxy.upgradeToAndCall(address(newBox), abi.encodeWithSelector(BoxV2.initialize.selector));
         vm.stopBroadcast();
-    
+
         return address(proxy);
     }
 
     function testUpgrades() public {
         BoxV2 box2 = new BoxV2();
-    
+
         upgrader.upgradeBox(proxy, address(box2));
-    
+
         uint256 expectedValue = 2;
         assertEq(expectedValue, BoxV2(proxy).version());
-    
+
         BoxV2(proxy).setNumber(7);
         assertEq(7, BoxV2(proxy).getNumber());
     }
