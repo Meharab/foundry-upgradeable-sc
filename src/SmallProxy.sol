@@ -27,7 +27,7 @@ contract SmallProxy is Proxy {
     }
 
     function getDataToTransact(uint256 numberToUpdate) public pure returns (bytes memory){
-        return abi.encodeWithSignature("setValue(uint256)", numberToUpdate)
+        return abi.encodeWithSignature("setValue(uint256)", numberToUpdate);
     }
 
     function readStorage() public view returns(uint256 valueAtStorageSlotZero){
